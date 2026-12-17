@@ -6,223 +6,44 @@
 <title>Ana Júlia Nails</title>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  color-scheme:light;
-  --bg:#faf8f3;
-  --card:#ffffff;
-  --txt:#2c261d;
-  --soft:#7d715c;
-  --line:#e8dec8;
-  --gold:#b89242;
-  --gold-light:#d8be7d;
-  --gold-dark:#96722a;
-  --gold-grad:linear-gradient(135deg,#d8be7d 0%,#b89242 55%,#96722a 100%);
-  --ok-bg:#f4efe2;
-  --shadow:0 8px 24px rgba(184,146,66,.12);
-}
+:root{color-scheme:light;--bg:#faf8f3;--card:#fff;--txt:#2c261d;--soft:#7d715c;--line:#e8dec8;--gold:#b89242;--gold-light:#d8be7d;--gold-dark:#96722a;--gold-grad:linear-gradient(135deg,#d8be7d 0%,#b89242 55%,#96722a 100%);--ok-bg:#f4efe2;--shadow:0 8px 24px rgba(184,146,66,.12)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{
-  margin:0;
-  background:radial-gradient(circle at top,#ffffff 0%,var(--bg) 65%,#f2ece0 100%);
-  color:var(--txt);
-  font:16px/1.4 Figtree,sans-serif;
-  min-height:100vh;
-}
+body{margin:0;background:radial-gradient(circle at top,#fff 0%,var(--bg) 65%,#f2ece0 100%);color:var(--txt);font:16px/1.4 Figtree,sans-serif;min-height:100vh}
 main{max-width:480px;margin:auto;padding:24px 14px 48px}
-header{
-  text-align:center;
-  margin-bottom:20px;
-  padding-bottom:14px;
-  border-bottom:1px solid var(--line);
-}
-.sub{
-  font-size:.72rem;
-  letter-spacing:.26em;
-  text-transform:uppercase;
-  color:var(--gold-dark);
-  font-weight:600;
-  margin-bottom:4px;
-}
-h1{
-  font:400 2.25rem/1.1 Gloock,serif;
-  margin:0;
-  color:var(--txt);
-}
+header{text-align:center;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sub{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-dark);font-weight:600;margin-bottom:4px}
+h1{font:400 2.25rem/1.1 Gloock,serif;margin:0}
 h1 span{color:var(--gold)}
-h2{
-  font:400 1.35rem Gloock,serif;
-  margin:0 0 16px;
-  color:var(--txt);
-  text-align:center;
-}
-nav{
-  display:flex;
-  gap:6px;
-  background:var(--card);
-  padding:5px;
-  border-radius:99px;
-  border:1px solid var(--line);
-  box-shadow:var(--shadow);
-  margin-bottom:20px;
-}
-button{
-  font:600 .95rem Figtree,sans-serif;
-  border:none;
-  border-radius:99px;
-  padding:12px 14px;
-  background:none;
-  color:var(--soft);
-  cursor:pointer;
-  touch-action:manipulation;
-  transition:transform .12s ease,opacity .2s ease;
-}
+h2{font:400 1.35rem Gloock,serif;margin:0 0 16px;text-align:center}
+nav{display:flex;gap:6px;background:var(--card);padding:5px;border-radius:99px;border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:20px}
+button{font:600 .95rem Figtree,sans-serif;border:none;border-radius:99px;padding:12px 14px;background:none;color:var(--soft);cursor:pointer;touch-action:manipulation}
 button:active{transform:scale(.97)}
 nav button{flex:1;min-height:46px}
-button.on{
-  background:var(--gold-grad);
-  color:#fff;
-  box-shadow:0 4px 12px rgba(184,146,66,.28);
-}
-.card{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:20px;
-  padding:16px;
-  box-shadow:var(--shadow);
-}
-label{
-  display:block;
-  margin-bottom:14px;
-  font-weight:600;
-  font-size:.9rem;
-  color:var(--txt);
-}
-input,select{
-  display:block;
-  width:100%;
-  min-height:48px;
-  margin-top:6px;
-  padding:12px 14px;
-  font:16px Figtree,sans-serif;
-  font-weight:400;
-  background:#fcfbf8;
-  color:var(--txt);
-  border:1px solid var(--line);
-  border-radius:12px;
-  outline:none;
-  transition:border-color .2s,box-shadow .2s;
-}
-input:focus,select:focus{
-  border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(184,146,66,.16);
-}
-form button{
-  width:100%;
-  min-height:52px;
-  margin-top:6px;
-  background:var(--gold-grad);
-  color:#fff;
-  padding:14px;
-  font-size:1rem;
-  box-shadow:0 6px 16px rgba(184,146,66,.28);
-}
-form button:disabled{opacity:.65;cursor:not-allowed}
+button.on{background:var(--gold-grad);color:#fff;box-shadow:0 4px 12px rgba(184,146,66,.28)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+label{display:block;margin-bottom:14px;font-weight:600;font-size:.9rem}
+input{display:block;width:100%;min-height:48px;margin-top:6px;padding:12px 14px;font:400 16px Figtree,sans-serif;background:#fcfbf8;color:var(--txt);border:1px solid var(--line);border-radius:12px;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,146,66,.16)}
+form button{width:100%;min-height:52px;margin-top:6px;background:var(--gold-grad);color:#fff;font-size:1rem}
+form button:disabled{opacity:.65}
+.dias{display:flex;gap:6px;margin-top:10px}
+.dias button{flex:1;border:1px solid var(--line);color:var(--gold-dark)}
 ul{list-style:none;padding:0;margin:14px 0 0}
-li{
-  background:var(--card);
-  border:1px solid var(--line);
-  border-radius:18px;
-  padding:12px;
-  margin-bottom:12px;
-  box-shadow:0 4px 14px rgba(184,146,66,.08);
-  transition:background .2s,border-color .2s;
-}
-li.feito{
-  background:var(--ok-bg);
-  border-color:var(--gold-light);
-}
-.topo{
-  display:flex;
-  gap:12px;
-  align-items:center;
-}
-.unha{
-  width:56px;
-  height:68px;
-  flex:none;
-  border-radius:50% 50% 28% 28%/45% 45% 18% 18%;
-  background:var(--gold-grad);
-  color:#fff;
-  display:grid;
-  place-items:center;
-  font-weight:600;
-  font-size:.9rem;
-  box-shadow:inset 0 2px 4px rgba(255,255,255,.35),0 4px 10px rgba(184,146,66,.24);
-}
-li.feito .unha{
-  opacity:.8;
-}
+li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:12px;box-shadow:0 4px 14px rgba(184,146,66,.08)}
+li.feito{background:var(--ok-bg);border-color:var(--gold-light)}
+.topo{display:flex;gap:12px;align-items:center}
+.unha{width:56px;height:68px;flex:none;border-radius:50% 50% 28% 28%/45% 45% 18% 18%;background:var(--gold-grad);color:#fff;display:grid;place-items:center;font-weight:600;font-size:.9rem}
 .info{flex:1;min-width:0;overflow-wrap:anywhere}
-.info b{display:block;font-size:1.05rem;color:var(--txt)}
+.info b{display:block;font-size:1.05rem}
 li.feito .info b{text-decoration:line-through;color:var(--soft)}
 .info small{display:block;color:var(--soft);font-size:.88rem;margin-top:2px}
-.selo{
-  display:inline-block;
-  margin-top:4px;
-  padding:2px 8px;
-  border-radius:99px;
-  background:var(--gold);
-  color:#fff;
-  font-size:.72rem;
-  font-weight:600;
-  letter-spacing:.03em;
-}
-.acoes{
-  display:flex;
-  gap:8px;
-  margin-top:10px;
-  padding-top:10px;
-  border-top:1px solid var(--line);
-}
-.acoes button{
-  flex:1;
-  min-height:42px;
-  padding:8px 10px;
-  font-size:.88rem;
-}
-.btn-feito{
-  background:var(--gold-grad);
-  color:#fff;
-  box-shadow:0 3px 10px rgba(184,146,66,.22);
-}
-li.feito .btn-feito{
-  background:#fff;
-  color:var(--gold-dark);
-  border:1px solid var(--gold-light);
-  box-shadow:none;
-}
-.btn-cancelar{
-  color:var(--gold-dark);
-  border:1px solid var(--line);
-  background:#faf7f0;
-}
-.vazio{
-  text-align:center;
-  color:var(--soft);
-  padding:24px 12px;
-  background:var(--card);
-  border:1px dashed var(--line);
-  border-radius:16px;
-  font-size:.95rem;
-}
-#msg{
-  text-align:center;
-  min-height:1.4em;
-  margin-top:14px;
-  font-size:.92rem;
-  font-weight:500;
-  color:var(--gold-dark);
-}
+.selo{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;background:var(--gold);color:#fff;font-size:.72rem;font-weight:600}
+.acoes{display:flex;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.acoes button{flex:1;min-height:42px;padding:8px 4px;font-size:.85rem;border:1px solid var(--line);color:var(--gold-dark);background:#faf7f0}
+.acoes .btn-feito{background:var(--gold-grad);color:#fff}
+li.feito .btn-feito{background:#fff;color:var(--gold-dark)}
+.vazio{text-align:center;color:var(--soft);padding:24px 12px;background:var(--card);border:1px dashed var(--line);border-radius:16px}
+#msg{text-align:center;min-height:1.4em;margin-top:14px;font-size:.92rem;font-weight:500;color:var(--gold-dark)}
 [hidden]{display:none}
 </style>
 </head>
@@ -241,18 +62,23 @@ li.feito .btn-feito{
 <section id="painel">
   <div class="card">
     <label style="margin-bottom:0">Dia selecionado<input type="date" id="dia"></label>
+    <div class="dias">
+      <button id="ant">‹ Anterior</button>
+      <button id="hj">Hoje</button>
+      <button id="prox">Próximo ›</button>
+    </div>
   </div>
   <ul id="lista"></ul>
 </section>
 
 <section id="novo" class="card" hidden>
-  <h2>Marcar horário</h2>
+  <h2 id="titulo">Marcar horário</h2>
   <form id="form">
     <label>Nome da cliente<input id="nome" maxlength="60" placeholder="Ex: Maria Clara" required></label>
     <label>WhatsApp (opcional)<input type="tel" id="fone" maxlength="20" placeholder="(62) 99999-9999"></label>
     <label>Data<input type="date" id="data" required></label>
-    <label>Horário<select id="hora" required></select></label>
-    <button>Confirmar agendamento</button>
+    <label>Horário<input type="time" id="hora" required></label>
+    <button id="enviar">Confirmar agendamento</button>
   </form>
 </section>
 
@@ -260,7 +86,7 @@ li.feito .btn-feito{
 </main>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, onValue, set, update, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import { getDatabase, ref, onValue, get, update, remove, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const app = initializeApp({
   apiKey: "AIzaSyDHyrX3fNkvP2R_o3OE3RH14wiDun2P-qI",
@@ -272,66 +98,57 @@ const app = initializeApp({
 const db = getDatabase(app);
 
 const $ = id => document.getElementById(id);
-const HORARIOS = [
-  '06:00','07:00','08:00','09:00','10:00','11:00','12:00',
-  '13:00','14:00','15:00','16:00','17:00','18:00','19:00',
-  '20:00','21:00','22:00','23:00','00:00'
-];
-const d = new Date();
-const hoje = new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const diaLocal = (d = new Date()) => new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const dataBR = d => d.split('-').reverse().join('/');
 const aviso = t => $('msg').textContent = t;
-let pararHorarios, pararAgenda;
+// horários de madrugada vão para o fim da lista
+const ordem = h => (h < '06:00' ? '1' : '0') + h;
+let hoje = diaLocal(), pararAgenda, editando = null;
 
-function horarios(){
-  pararHorarios?.();
-  $('hora').replaceChildren(new Option('Carregando...', ''));
-  if (!$('data').value) return;
-  pararHorarios = onValue(ref(db, 'ajnails/' + $('data').value), snap => {
-    const ocupados = snap.val() || {}, escolhido = $('hora').value;
-    const livres = HORARIOS.filter(h => !ocupados[h]);
-    $('hora').replaceChildren(...livres.map(h => new Option(h, h)));
-    if (!livres.length) $('hora').add(new Option('Dia lotado', ''));
-    if (livres.includes(escolhido)) $('hora').value = escolhido;
-  }, () => aviso('Não foi possível carregar os horários.'));
-}
 function mostrar(){
   pararAgenda?.();
   $('lista').replaceChildren();
   const dia = $('dia').value;
   if (!dia) return;
   pararAgenda = onValue(ref(db, 'ajnails/' + dia), snap => {
-    const itens = Object.entries(snap.val() || {}).sort((a, b) => {
-      const iA = HORARIOS.indexOf(a[0]);
-      const iB = HORARIOS.indexOf(b[0]);
-      return (iA === -1 ? 999 : iA) - (iB === -1 ? 999 : iB);
-    });
+    const itens = Object.entries(snap.val() || {}).sort((a, b) => ordem(a[0]).localeCompare(ordem(b[0])));
     if (!itens.length) {
-      const empty = document.createElement('div');
-      empty.className = 'vazio';
-      empty.textContent = 'Nenhuma unha marcada neste dia.';
-      $('lista').replaceChildren(empty);
+      const vazio = document.createElement('div');
+      vazio.className = 'vazio';
+      vazio.textContent = 'Nenhuma unha marcada neste dia.';
+      $('lista').replaceChildren(vazio);
       return;
     }
     $('lista').replaceChildren(...itens.map(([hora, a]) => {
       const li = document.createElement('li');
       if (a.feito) li.className = 'feito';
       li.innerHTML =
-        '<div class="topo">' +
-          '<span class="unha"></span>' +
+        '<div class="topo"><span class="unha"></span>' +
           '<div class="info"><b></b><small></small>' + (a.feito ? '<span class="selo">✓ Feito</span>' : '') + '</div>' +
         '</div>' +
         '<div class="acoes">' +
           '<button class="btn-feito"></button>' +
+          '<button class="btn-reagendar">Reagendar</button>' +
           '<button class="btn-cancelar">Cancelar</button>' +
         '</div>';
       li.querySelector('.unha').textContent = hora;
       li.querySelector('b').textContent = a.nome;
       li.querySelector('small').textContent = a.telefone || 'Sem WhatsApp';
       const btnFeito = li.querySelector('.btn-feito');
-      btnFeito.textContent = a.feito ? 'Desfazer' : '✓ Concluido';
+      btnFeito.textContent = a.feito ? 'Desfazer' : '✓ Concluído';
       btnFeito.onclick = () => {
         update(ref(db, `ajnails/${dia}/${hora}`), { feito: !a.feito })
           .catch(() => aviso('Não foi possível atualizar o status.'));
+      };
+      li.querySelector('.btn-reagendar').onclick = () => {
+        aba(true);
+        editando = { data: dia, hora, feito: !!a.feito };
+        $('titulo').textContent = 'Reagendar horário';
+        $('enviar').textContent = 'Salvar novo horário';
+        $('nome').value = a.nome;
+        $('fone').value = a.telefone || '';
+        $('data').value = dia;
+        $('hora').value = hora;
       };
       li.querySelector('.btn-cancelar').onclick = () => {
         if (!confirm('Cancelar o horário de ' + a.nome + '?')) return;
@@ -342,30 +159,79 @@ function mostrar(){
     }));
   }, () => aviso('Não foi possível carregar a agenda.'));
 }
+
+function limpar(){
+  editando = null;
+  $('titulo').textContent = 'Marcar horário';
+  $('enviar').textContent = 'Confirmar agendamento';
+  $('nome').value = $('fone').value = $('hora').value = '';
+  $('data').value = hoje;
+}
 function aba(novo){
+  if (editando) limpar();
   $('novo').hidden = !novo; $('painel').hidden = novo;
   $('bNovo').className = novo ? 'on' : ''; $('bPainel').className = novo ? '' : 'on';
   aviso('');
 }
+function irPara(dia){ $('dia').value = dia; mostrar(); }
+function mover(n){
+  const d = new Date(($('dia').value || hoje) + 'T12:00');
+  d.setDate(d.getDate() + n);
+  irPara(diaLocal(d));
+}
+
 $('bPainel').onclick = () => aba(false);
 $('bNovo').onclick = () => aba(true);
-$('dia').value = $('data').value = $('data').min = hoje;
+$('ant').onclick = () => mover(-1);
+$('prox').onclick = () => mover(1);
+$('hj').onclick = () => irPara(diaLocal());
 $('dia').onchange = mostrar;
-$('data').onchange = horarios;
+$('dia').value = $('data').value = hoje;
+
+// se a página ficar aberta de um dia para o outro, atualiza a data
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || diaLocal() === hoje) return;
+  hoje = diaLocal();
+  if (!editando) $('data').value = hoje;
+  irPara(hoje);
+});
+
 $('form').onsubmit = async e => {
   e.preventDefault();
   const nome = $('nome').value.trim(), telefone = $('fone').value.trim();
-  const data = $('data').value, hora = $('hora').value, botao = e.submitter;
-  if (!nome || !hora) return;
-  botao.disabled = true; aviso('Agendando...');
+  const data = $('data').value, hora = $('hora').value;
+  if (!nome || !data || !hora) return;
+  $('enviar').disabled = true; aviso('Salvando...');
+  const novoLugar = `${data}/${hora}`;
+  const ocupado = 'Já existe cliente nesse horário.';
   try {
-    await set(ref(db, `ajnails/${data}/${hora}`), { nome, telefone, feito: false });
-    $('nome').value = $('fone').value = '';
-    aviso(`Agendado para ${data.split('-').reverse().join('/')} às ${hora}.`);
-  } catch { aviso('Não foi possível agendar. Tente de novo.'); }
-  botao.disabled = false;
+    if (editando) {
+      const antigo = `${editando.data}/${editando.hora}`;
+      const mudou = antigo !== novoLugar;
+      if (mudou && (await get(ref(db, 'ajnails/' + novoLugar))).exists()) {
+        aviso(ocupado);
+      } else {
+        const mudancas = { [novoLugar]: { nome, telefone, feito: mudou ? false : editando.feito } };
+        if (mudou) mudancas[antigo] = null;
+        await update(ref(db, 'ajnails'), mudancas);
+        limpar(); aba(false); irPara(data);
+        aviso(`Reagendado para ${dataBR(data)} às ${hora}.`);
+      }
+    } else {
+      const r = await runTransaction(ref(db, 'ajnails/' + novoLugar),
+        atual => atual ? undefined : { nome, telefone, feito: false },
+        { applyLocally: false });
+      if (!r.committed) {
+        aviso(ocupado);
+      } else {
+        limpar(); irPara(data);
+        aviso(`Agendado para ${dataBR(data)} às ${hora}.`);
+      }
+    }
+  } catch { aviso('Não foi possível salvar. Tente de novo.'); }
+  $('enviar').disabled = false;
 };
-mostrar(); horarios();
+mostrar();
 </script>
 </body>
 </html>
