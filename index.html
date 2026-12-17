@@ -229,7 +229,7 @@ li.feito .btn-feito{
 <body>
 <main>
 <header>
-  <div class="sub">Studio de Beleza</div>
+  <div class="sub">Studio</div>
   <h1>Ana Júlia <span>Nails</span></h1>
 </header>
 
@@ -328,7 +328,7 @@ function mostrar(){
       li.querySelector('b').textContent = a.nome;
       li.querySelector('small').textContent = a.telefone || 'Sem WhatsApp';
       const btnFeito = li.querySelector('.btn-feito');
-      btnFeito.textContent = a.feito ? 'Desfazer' : '✓ Já fez';
+      btnFeito.textContent = a.feito ? 'Desfazer' : '✓ Concluido';
       btnFeito.onclick = () => {
         update(ref(db, `ajnails/${dia}/${hora}`), { feito: !a.feito })
           .catch(() => aviso('Não foi possível atualizar o status.'));
