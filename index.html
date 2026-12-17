@@ -4,59 +4,210 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ana Júlia Nails</title>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#fbeef1;--card:#fff;--txt:#3b1530;--soft:#83576f;--line:#ecccd6;--esm:#a3124b}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#220c1c;--card:#341529;--txt:#fbeef1;--soft:#d0a6bc;--line:#56293f;--esm:#e0467f}}
+:root{
+  color-scheme:light;
+  --bg:#faf8f3;
+  --card:#ffffff;
+  --txt:#2c261d;
+  --soft:#7d715c;
+  --line:#e8dec8;
+  --gold:#b89242;
+  --gold-light:#d8be7d;
+  --gold-dark:#96722a;
+  --gold-grad:linear-gradient(135deg,#d8be7d 0%,#b89242 55%,#96722a 100%);
+  --shadow:0 8px 24px rgba(184,146,66,.12);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px Figtree,sans-serif}
-main{max-width:480px;margin:auto;padding:24px 16px}
-h1{font:400 2.4rem Gloock,serif;margin:0 0 16px;text-align:center}
-h2{font:400 1.3rem Gloock,serif;margin:0 0 12px}
-nav{display:flex;gap:8px;margin-bottom:20px}
-button{font:600 1rem Figtree,sans-serif;border:1px solid var(--esm);border-radius:99px;padding:12px;background:none;color:var(--txt);cursor:pointer}
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#ffffff 0%,var(--bg) 65%,#f2ece0 100%);
+  color:var(--txt);
+  font:16px/1.4 Figtree,sans-serif;
+  min-height:100vh;
+}
+main{max-width:480px;margin:auto;padding:28px 16px 40px}
+header{
+  text-align:center;
+  margin-bottom:22px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.sub{
+  font-size:.72rem;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:var(--gold-dark);
+  font-weight:600;
+  margin-bottom:6px;
+}
+h1{
+  font:400 2.35rem/1.1 Gloock,serif;
+  margin:0;
+  color:var(--txt);
+}
+h1 span{color:var(--gold)}
+h2{
+  font:400 1.35rem Gloock,serif;
+  margin:0 0 16px;
+  color:var(--txt);
+  text-align:center;
+}
+nav{
+  display:flex;
+  gap:8px;
+  background:var(--card);
+  padding:5px;
+  border-radius:99px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  margin-bottom:22px;
+}
+button{
+  font:600 .95rem Figtree,sans-serif;
+  border:none;
+  border-radius:99px;
+  padding:12px 14px;
+  background:none;
+  color:var(--soft);
+  cursor:pointer;
+  transition:transform .12s ease,opacity .2s ease;
+}
+button:active{transform:scale(.98)}
 nav button{flex:1}
-button.on,form button{background:var(--esm);color:#fff}
-label{display:block;margin-bottom:12px;font-weight:600}
-input,select{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px}
-form button{width:100%}
-ul{list-style:none;padding:0}
-li{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px;margin-bottom:10px}
-.unha{width:58px;height:74px;flex:none;border-radius:50% 50% 30% 30%/45% 45% 18% 18%;background:var(--esm);color:#fff;display:grid;place-items:center;font-weight:600}
+button.on{
+  background:var(--gold-grad);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(184,146,66,.28);
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+label{
+  display:block;
+  margin-bottom:14px;
+  font-weight:600;
+  font-size:.88rem;
+  color:var(--txt);
+}
+input,select{
+  display:block;
+  width:100%;
+  margin-top:6px;
+  padding:12px 14px;
+  font:inherit;
+  font-weight:400;
+  background:#fcfbf8;
+  color:var(--txt);
+  border:1px solid var(--line);
+  border-radius:12px;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+input:focus,select:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 3px rgba(184,146,66,.16);
+}
+form button{
+  width:100%;
+  margin-top:6px;
+  background:var(--gold-grad);
+  color:#fff;
+  padding:14px;
+  font-size:1rem;
+  box-shadow:0 6px 16px rgba(184,146,66,.28);
+}
+form button:disabled{opacity:.65;cursor:not-allowed}
+ul{list-style:none;padding:0;margin:14px 0 0}
+li{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:10px 12px;
+  margin-bottom:10px;
+  box-shadow:0 4px 14px rgba(184,146,66,.08);
+}
+.unha{
+  width:56px;
+  height:70px;
+  flex:none;
+  border-radius:50% 50% 28% 28%/45% 45% 18% 18%;
+  background:var(--gold-grad);
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-weight:600;
+  font-size:.9rem;
+  box-shadow:inset 0 2px 4px rgba(255,255,255,.35),0 4px 10px rgba(184,146,66,.24);
+}
 .info{flex:1;min-width:0;overflow-wrap:anywhere}
-.info small{display:block;color:var(--soft)}
-li button{padding:6px 10px;font-size:.8rem}
-#msg{text-align:center;min-height:1.4em}
+.info b{display:block;font-size:1rem;color:var(--txt)}
+.info small{display:block;color:var(--soft);font-size:.86rem;margin-top:2px}
+li button{
+  padding:7px 12px;
+  font-size:.8rem;
+  color:var(--gold-dark);
+  border:1px solid var(--line);
+  background:#faf7f0;
+}
+.vazio{
+  text-align:center;
+  color:var(--soft);
+  padding:22px 12px;
+  background:var(--card);
+  border:1px dashed var(--line);
+  border-radius:16px;
+  font-size:.95rem;
+}
+#msg{
+  text-align:center;
+  min-height:1.4em;
+  margin-top:14px;
+  font-size:.92rem;
+  font-weight:500;
+  color:var(--gold-dark);
+}
 [hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
-<h1>Ana Júlia Nails</h1>
+<header>
+  <div class="sub">Studio de Beleza</div>
+  <h1>Ana Júlia <span>Nails</span></h1>
+</header>
+
 <nav>
   <button id="bPainel" class="on">Unhas do dia</button>
   <button id="bNovo">Agendar</button>
 </nav>
 
 <section id="painel">
-  <label>Dia<input type="date" id="dia"></label>
+  <div class="card">
+    <label style="margin-bottom:0">Dia selecionado<input type="date" id="dia"></label>
+  </div>
   <ul id="lista"></ul>
 </section>
 
-<section id="novo" hidden>
+<section id="novo" class="card" hidden>
   <h2>Marcar horário</h2>
   <form id="form">
-    <label>Nome da cliente<input id="nome" maxlength="60" required></label>
-    <label>WhatsApp (opcional)<input type="tel" id="fone" maxlength="20"></label>
-    <label>Serviço<select id="servico">
-      <option>Esmaltação</option><option>Manicure</option><option>Pedicure</option>
-      <option>Alongamento em gel</option><option>Fibra de vidro</option><option>Manutenção</option>
-    </select></label>
+    <label>Nome da cliente<input id="nome" maxlength="60" placeholder="Ex: Maria Clara" required></label>
+    <label>WhatsApp (opcional)<input type="tel" id="fone" maxlength="20" placeholder="(62) 99999-9999"></label>
     <label>Data<input type="date" id="data" required></label>
     <label>Horário<select id="hora" required></select></label>
-    <button>Agendar horário</button>
+    <button>Confirmar agendamento</button>
   </form>
 </section>
+
 <p id="msg" role="status"></p>
 </main>
 <script type="module">
@@ -73,7 +224,11 @@ const app = initializeApp({
 const db = getDatabase(app);
 
 const $ = id => document.getElementById(id);
-const HORARIOS = ['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+const HORARIOS = [
+  '06:00','07:00','08:00','09:00','10:00','11:00','12:00',
+  '13:00','14:00','15:00','16:00','17:00','18:00','19:00',
+  '20:00','21:00','22:00','23:00','00:00'
+];
 const d = new Date();
 const hoje = new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
 const aviso = t => $('msg').textContent = t;
@@ -97,15 +252,24 @@ function mostrar(){
   const dia = $('dia').value;
   if (!dia) return;
   pararAgenda = onValue(ref(db, 'ajnails/' + dia), snap => {
-    const itens = Object.entries(snap.val() || {}).sort();
+    const itens = Object.entries(snap.val() || {}).sort((a, b) => {
+      const iA = HORARIOS.indexOf(a[0]);
+      const iB = HORARIOS.indexOf(b[0]);
+      return (iA === -1 ? 999 : iA) - (iB === -1 ? 999 : iB);
+    });
+    if (!itens.length) {
+      const empty = document.createElement('div');
+      empty.className = 'vazio';
+      empty.textContent = 'Nenhuma unha marcada neste dia.';
+      $('lista').replaceChildren(empty);
+      return;
+    }
     $('lista').replaceChildren(...itens.map(([hora, a]) => {
       const li = document.createElement('li');
-      li.innerHTML = '<span class="unha"></span><div class="info"><b></b><small></small><small></small></div><button>Cancelar</button>';
-      const [serv, fone] = li.querySelectorAll('small');
+      li.innerHTML = '<span class="unha"></span><div class="info"><b></b><small></small></div><button>Cancelar</button>';
       li.querySelector('.unha').textContent = hora;
       li.querySelector('b').textContent = a.nome;
-      serv.textContent = a.servico;
-      fone.textContent = a.telefone;
+      li.querySelector('small').textContent = a.telefone || 'Sem WhatsApp';
       li.querySelector('button').onclick = () => {
         if (!confirm('Cancelar o horário de ' + a.nome + '?')) return;
         remove(ref(db, `ajnails/${dia}/${hora}`))
@@ -113,7 +277,6 @@ function mostrar(){
       };
       return li;
     }));
-    if (!itens.length) $('lista').textContent = 'Nenhuma unha marcada neste dia.';
   }, () => aviso('Não foi possível carregar a agenda.'));
 }
 function aba(novo){
@@ -133,7 +296,7 @@ $('form').onsubmit = async e => {
   if (!nome || !hora) return;
   botao.disabled = true; aviso('Agendando...');
   try {
-    await set(ref(db, `ajnails/${data}/${hora}`), { nome, telefone, servico: $('servico').value });
+    await set(ref(db, `ajnails/${data}/${hora}`), { nome, telefone });
     $('nome').value = $('fone').value = '';
     aviso(`Agendado para ${data.split('-').reverse().join('/')} às ${hora}.`);
   } catch { aviso('Não foi possível agendar. Tente de novo.'); }
