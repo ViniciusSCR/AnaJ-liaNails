@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ana Júlia Nails</title>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fbeef1;--card:#fff;--txt:#3b1530;--soft:#83576f;--line:#ecccd6;--esm:#a3124b}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#220c1c;--card:#341529;--txt:#fbeef1;--soft:#d0a6bc;--line:#56293f;--esm:#e0467f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px Figtree,sans-serif}
+main{max-width:480px;margin:auto;padding:24px 16px}
+h1{font:400 2.4rem Gloock,serif;margin:0 0 16px;text-align:center}
+h2{font:400 1.3rem Gloock,serif;margin:0 0 12px}
+nav{display:flex;gap:8px;margin-bottom:20px}
+button{font:600 1rem Figtree,sans-serif;border:1px solid var(--esm);border-radius:99px;padding:12px;background:none;color:var(--txt);cursor:pointer}
+nav button{flex:1}
+button.on,form button{background:var(--esm);color:#fff}
+label{display:block;margin-bottom:12px;font-weight:600}
+input,select{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px}
+form button{width:100%}
+ul{list-style:none;padding:0}
+li{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px;margin-bottom:10px}
+.unha{width:58px;height:74px;flex:none;border-radius:50% 50% 30% 30%/45% 45% 18% 18%;background:var(--esm);color:#fff;display:grid;place-items:center;font-weight:600}
+.info{flex:1;min-width:0;overflow-wrap:anywhere}
+.info small{display:block;color:var(--soft)}
+li button{padding:6px 10px;font-size:.8rem}
+#msg{text-align:center;min-height:1.4em}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Ana Júlia Nails</h1>
+<nav>
+  <button id="bPainel" class="on">Unhas do dia</button>
+  <button id="bNovo">Agendar</button>
+</nav>
+
+<section id="painel">
+  <label>Dia<input type="date" id="dia"></label>
+  <ul id="lista"></ul>
+</section>
+
+<section id="novo" hidden>
+  <h2>Marcar horário</h2>
+  <form id="form">
+    <label>Nome da cliente<input id="nome" maxlength="60" required></label>
+    <label>WhatsApp (opcional)<input type="tel" id="fone" maxlength="20"></label>
+    <label>Serviço<select id="servico">
+      <option>Esmaltação</option><option>Manicure</option><option>Pedicure</option>
+      <option>Alongamento em gel</option><option>Fibra de vidro</option><option>Manutenção</option>
+    </select></label>
+    <label>Data<input type="date" id="data" required></label>
+    <label>Horário<select id="hora" required></select></label>
+    <button>Agendar horário</button>
+  </form>
+</section>
+<p id="msg" role="status"></p>
+</main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyBRDnsLfhtiuVM0Ydg07NRMed8Qx1_iatQ",
+  authDomain: "oficina-f3fdb.firebaseapp.com",
+  databaseURL: "https://oficina-f3fdb-default-rtdb.firebaseio.com",
+  projectId: "oficina-f3fdb",
+  appId: "1:110443299158:web:9827aa6bda0b7faa1f96f7"
+});
+const db = getDatabase(app);
+
+const $ = id => document.getElementById(id);
+const HORARIOS = ['09:00','10:00','11:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+const d = new Date();
+const hoje = new Date(d - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const aviso = t => $('msg').textContent = t;
+let pararHorarios, pararAgenda;
+
+function horarios(){
+  pararHorarios?.();
+  $('hora').replaceChildren(new Option('Carregando...', ''));
+  if (!$('data').value) return;
+  pararHorarios = onValue(ref(db, 'ajnails/' + $('data').value), snap => {
+    const ocupados = snap.val() || {}, escolhido = $('hora').value;
+    const livres = HORARIOS.filter(h => !ocupados[h]);
+    $('hora').replaceChildren(...livres.map(h => new Option(h, h)));
+    if (!livres.length) $('hora').add(new Option('Dia lotado', ''));
+    if (livres.includes(escolhido)) $('hora').value = escolhido;
+  }, () => aviso('Não foi possível carregar os horários.'));
+}
+function mostrar(){
+  pararAgenda?.();
+  $('lista').replaceChildren();
+  const dia = $('dia').value;
+  if (!dia) return;
+  pararAgenda = onValue(ref(db, 'ajnails/' + dia), snap => {
+    const itens = Object.entries(snap.val() || {}).sort();
+    $('lista').replaceChildren(...itens.map(([hora, a]) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="unha"></span><div class="info"><b></b><small></small><small></small></div><button>Cancelar</button>';
+      const [serv, fone] = li.querySelectorAll('small');
+      li.querySelector('.unha').textContent = hora;
+      li.querySelector('b').textContent = a.nome;
+      serv.textContent = a.servico;
+      fone.textContent = a.telefone;
+      li.querySelector('button').onclick = () => {
+        if (!confirm('Cancelar o horário de ' + a.nome + '?')) return;
+        remove(ref(db, `ajnails/${dia}/${hora}`))
+          .catch(() => aviso('Não foi possível cancelar.'));
+      };
+      return li;
+    }));
+    if (!itens.length) $('lista').textContent = 'Nenhuma unha marcada neste dia.';
+  }, () => aviso('Não foi possível carregar a agenda.'));
+}
+function aba(novo){
+  $('novo').hidden = !novo; $('painel').hidden = novo;
+  $('bNovo').className = novo ? 'on' : ''; $('bPainel').className = novo ? '' : 'on';
+  aviso('');
+}
+$('bPainel').onclick = () => aba(false);
+$('bNovo').onclick = () => aba(true);
+$('dia').value = $('data').value = $('data').min = hoje;
+$('dia').onchange = mostrar;
+$('data').onchange = horarios;
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const nome = $('nome').value.trim(), telefone = $('fone').value.trim();
+  const data = $('data').value, hora = $('hora').value, botao = e.submitter;
+  if (!nome || !hora) return;
+  botao.disabled = true; aviso('Agendando...');
+  try {
+    await set(ref(db, `ajnails/${data}/${hora}`), { nome, telefone, servico: $('servico').value });
+    $('nome').value = $('fone').value = '';
+    aviso(`Agendado para ${data.split('-').reverse().join('/')} às ${hora}.`);
+  } catch { aviso('Não foi possível agendar. Tente de novo.'); }
+  botao.disabled = false;
+};
+mostrar(); horarios();
+</script>
+</body>
+</html>
